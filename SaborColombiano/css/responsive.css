@@ -1,0 +1,326 @@
+/* 
+  Reglas generales aplicadas a todos los elementos
+*/
+* {
+    margin: 0;
+    padding: 0;
+}
+@font-face {
+    font-family: 'grew';
+    src: url(../fonts/grew.ttf);
+}
+@font-face {
+    font-family: 'garet';
+    src: url(../fonts/garet.ttf);
+}
+
+/* 
+  Encabezado principal 
+*/
+.header {
+    
+    background-color: #ffffff;
+    color: #000000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    padding: 0 40px;
+    box-shadow: 0 1000px 20px rgba(0, 0, 0, 0.25);
+}
+.logo img{
+    height: 100px; /* ajusta si quieres */
+    width: auto;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav ul li a {
+    font-family: 'garet';
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+}
+
+/* 
+  HERO
+*/
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 680px; /* puedes ajustar la altura */
+    background-image: url('../img/fondo.jpg'); /* tu imagen de fondo */
+    background-size: cover;      /* cubre todo el contenedor */
+    background-position: center; /* centra la imagen */
+    display: flex;
+    justify-content: center;     /* centra horizontal */
+    align-items: center;         /* centra vertical */
+    text-align: center;          /* centra el texto */
+    color: #ffffff;              /* texto blanco para que contraste */
+    align-items: flex-start;   /* deja de centrar vertical */
+}
+
+/* Overlay gris claro */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* gris claro semi-transparente */
+    z-index: 1; /* detrás del texto */
+}
+
+/* Texto encima del overlay */
+.hero2 {
+    position: relative;
+    z-index: 2;
+    margin-top: 100px;         /* AJUSTA este valor */
+}
+
+.hero2 h1 {
+    font-size: 4rem;             /* ajusta tamaño */
+    max-width: 800px;            /* limita ancho del párrafo */
+    margin-bottom: 20px;
+    font-family: 'garet';
+}
+
+.hero2 p {
+    font-size: 1.3rem;
+    max-width: 600px;            /* limita ancho del párrafo */
+    margin: 0 auto;
+    font-family: 'garet';
+}
+
+/* 
+  Clearfix para filas tipo grid 
+*/
+.row::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/*
+  Sistema de columnas responsivo usando clases "col-"
+  Cada columna flota a la izquierda y lleva padding para separación
+*/
+[class^="col-"],
+[class*=" col-"] {
+    float: left;
+    padding: 15px;
+    width: 100%; /* Por defecto, columnas ocupan todo el ancho en móvil */
+    box-sizing: border-box;
+}
+
+/* Grid de 12 columnas: desktop */
+.col-1  { width: 8.33%; }
+.col-2  { width: 16.66%; }
+.col-3  { width: 25%; }
+.col-4  { width: 33.33%; }
+.col-5  { width: 41.66%; }
+.col-6  { width: 50%; }
+.col-7  { width: 58.33%; }
+.col-8  { width: 66.66%; }
+.col-9  { width: 75%; }
+.col-10 { width: 83.33%; }
+.col-11 { width: 91.66%; }
+.col-12 { width: 100%; }
+
+/* Footer */
+footer {
+    background: #7f6046;
+    padding: 50px;
+    margin: auto;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.divisorfooter {
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+    width: 100%;          /* casi todo el ancho */
+    max-width: 1500px;   /* límite elegante en pantallas grandes */
+    margin: 40px auto;   /* CENTRADO con espacio igual a ambos lados */
+}
+
+.footerfila1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.imgfooter {
+    width: 120px;      /* MÁS PEQUEÑA */
+    height: auto;
+    display: block;
+}
+
+.footerfila2{
+    font-family: 'garet';
+    text-align: center;
+}
+
+.textoizquierda{
+    font-family: 'garet';
+    text-decoration: none;
+    color: #ffffff;
+    text-align: center  ;
+    margin-left: 30px;
+    position: relative;
+    top: 0px;
+}
+
+/* RESPONSIVIDAD TOTAL CON MEDIA QUERIES */
+/* Para pantallas menores a 900px, las columnas ocupan el 100% (stack vertical) */
+@media (max-width: 900px) {
+    [class^="col-"],
+    [class*=" col-"] {
+        width: 100% !important;
+        float: none;
+        display: block;
+        padding: 10px;
+    }
+    .row {
+        display: block;
+        width: 100%;
+    }
+    .header,
+    footer {
+        flex-direction: column;   /* cambia de fila a columna */
+        height: auto;
+        padding: 20px;;
+    }
+    .nav ul{
+        flex-direction: column;   /* menú vertical */
+        align-items: center;
+    }
+    .logo{
+        width: 332px;
+        margin-bottom: 10px;
+    }
+    .hero{
+        height: 80vh; /* 60% de la altura de la pantalla, ajusta según lo que veas mejor */
+        background-position: center; /* centra la imagen */
+        background-size: cover;
+        background-image: url('../img/fondo2.jpg'); /* tu imagen de fondo */
+    }
+    .hero2 h1{
+        font-size: 1.7rem;             /* ajusta tamaño */
+        max-width: 500px;            /* limita ancho del párrafo */
+    }
+    .hero2 p{
+        font-size: 1rem;
+        max-width: 300px;            /* limita ancho del párrafo */
+    }
+}
+
+/* Para tablets entre 901px y 1200px, 2 columnas por fila */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+    .col-7, .col-8, .col-9, .col-10, .col-11,
+    .col-12 {
+        width: 100%;
+    }
+    .col-6 { width: 50%; }
+    .col-4 { width: 33.33%; }
+    .col-3 { width: 25%; }
+}
+
+/* Para desktop a partir de 1201px usamos la grilla 12-col como arriba */
+
+/* Opcional: Mejora a las imágenes dentro de columnas para que respondan bien */
+[class^="col-"] img,
+[class*=" col-"] img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.seccion{
+    text-align: center;
+    font-family: 'garet';
+    align-items: center;
+}
+
+.background2{
+    background-color: #fcf0e4;
+}
+
+/* Cards del menú: todas del mismo tamaño */
+.plato {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    height: 450px; /* MISMO ALTO PARA TODAS */
+    
+}
+
+/* Imagen uniforme */
+.plato img {
+    object-fit: cover;   /* recorta sin deformar */
+    width: 60%;
+    height: 350px; /* MISMA ALTURA */
+    border-radius: 12px;
+    box-shadow: 0 20px 20px rgba(0, 0, 0, 0.25);
+
+}
+
+/* Texto controlado */
+.plato h2 {
+    align-items: center;
+    font-family: 'garet';
+    font-size: 1.2rem;
+}
+
+.plato p {
+    font-family: 'garet';
+    align-items: center;
+    font-weight: bold;
+    color: #7f6046;
+}
+
+/* SOBRE NOSOTROS */
+
+.articulo {
+    background-color: #d6c4b2;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.articulo-contenido {
+    max-width: 900px;
+    padding: 30px 40px; /* más compacto pero elegante */
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.15);
+}
+
+.articulo-contenido h2 {
+    font-family: 'garet';
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #7f6046;
+}
+
+.articulo-contenido p {
+    font-family: 'garet';
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+}
